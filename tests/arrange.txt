@@ -1,0 +1,92 @@
+# Long press, menu, arranging, folders, pages, renaming. Needs the layout from layout.txt; tests/arrange.sh puts it there first and back afterwards.
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+page 1
+mark
+down 159 780
+hold 750
+up
+seen menu open
+wait 200
+shot 1_menu
+tap 800 1700
+wait 500
+mark
+down 60 1960
+hold 800
+up
+seen arranging
+wait 300
+# Clock into the free place below, then onto Notes = a folder, then out of it again
+down 921 1288
+hold 240
+to 925 1545 300 s
+hold 250
+up
+seen dropped at 0 3 5
+wait 400
+mark
+down 921 1542
+hold 240
+to 670 1290 300 s
+to 690 1288 60 l
+hold 450
+up
+seen dropped into a folder
+wait 500
+shot 2_folder
+tap 900 1520
+wait 600
+mark
+down 540 818
+hold 240
+to 560 1800 350 s
+hold 600
+to 921 1796 250 s
+hold 250
+up
+seen dropped at 0 3 6
+wait 400
+# Over to the full second page: its last icon has to move on to the third
+mark
+down 921 1796
+hold 240
+to 1062 1300 250 s
+hold 1000
+to 850 1815 250 s
+hold 500
+up
+seen dropped at 1 3 6
+wait 400
+shot 3_pushed
+# A widget away and back
+down 300 1500
+to 880 1500 150 f
+up
+wait 700
+tap 85 198
+wait 500
+tap 540 1232
+wait 700
+shot 4_no_clock
+tap 190 76
+wait 500
+tap 300 220
+wait 700
+mark
+tap 890 76
+seen arranged
+wait 700
+shot 5_done
+# The home key ends everything; a second finger or an interruption must not merge anything
+down 60 1960
+hold 800
+up
+seen arranging
+wait 300
+mark
+key KEYCODE_HOME
+seen arranged
+wait 700
+need io.github.mehdii000.hilarios
