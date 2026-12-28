@@ -1,0 +1,5 @@
+<!-- A phone with a small sun: the screen stays on -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#fff" android:fillType="evenOdd" android:pathData="M8,2h8a2.5,2.5 0,0 1,2.5 2.5v15a2.5,2.5 0,0 1,-2.5 2.5h-8a2.5,2.5 0,0 1,-2.5 -2.5v-15a2.5,2.5 0,0 1,2.5 -2.5zM8,3.8a0.7,0.7 0,0 0,-0.7 0.7v15a0.7,0.7 0,0 0,0.7 0.7h8a0.7,0.7 0,0 0,0.7 -0.7v-15a0.7,0.7 0,0 0,-0.7 -0.7z"/>
+  <path android:fillColor="#fff" android:pathData="M12,9.6a2.4,2.4 0,1 1,0 4.8a2.4,2.4 0,1 1,0 -4.8zM11.5,6.6h1v1.8h-1zM11.5,15.6h1v1.8h-1z"/>
+</vector>
