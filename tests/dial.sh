@@ -1,0 +1,8 @@
+# Starts a real timer from the dial of the control centre, over the home screen and over Settings, and stops it again in the island (or it would ring). Runs on the phone, about 25 seconds:  adb shell sh < tests/dial.sh
+# HyperOS's Clock opens itself for that; it has to be gone again before anybody sees it.
+top(){ dumpsys activity activities 2>/dev/null | grep -m1 topResumedActivity | grep -oE '[a-z][A-Za-z0-9._]+/' | head -1; }
+is(){ dumpsys input | sed '/last ANR/,$d' | grep -c "name=.*GlassControl"; }
+runs(){ dumpsys notification 2>/dev/null | sed '/Ranking Config\|mArchive/,$d' | grep -c "NotificationRecord.*pkg=com.android.deskclock"; }
+stop(){ input swipe 540 50 540 50 480; sleep 0.7; input tap 288 128; sleep 0.9; }
+one(){ [ "$(runs)" = 0 ] || { echo "STOPPED: a timer or alarm is there already"; exit 1; }; input swipe 960 6 960 900 150; sleep 0.7; [ "$(is)" = 1 ] || { echo "STOPPED: not open"; exit 1; }; input tap 424 1379; sleep 0.6; input swipe 700 200 $2 200 250; sleep 0.8; input tap 288 370; sleep 1.6; a=$(is); t=$(top); n=$(runs); [ "$a" = 1 ] && [ "$t" = "$1" ] && [ "$n" -gt 0 ] && x=ok || x=WRONG; echo "$x  timer started over $1 panel still there: $a, in front: $t timers: $n"; input swipe 40 2300 40 1500 90; sleep 0.7; stop; n=$(runs); [ "$n" = 0 ] && echo "ok  stopped in the island" || echo "WRONG  a timer still runs: open the Clock and stop it"; }
+input keyevent KEYCODE_HOME; sleep 0.7; one io.github.mehdii000.hilarios/ 500; am start -W --activity-clear-task -a android.settings.SETTINGS >/dev/null 2>&1; sleep 0.6; one com.android.settings/ 760; input keyevent KEYCODE_HOME
