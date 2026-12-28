@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HilariOS Demo: a made-up app with an icon of our own, so that pictures and films of the home screen need nobody's real apps. tests/demo.sh makes one of these for every line in apps.txt. No permission, does nothing. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.mehdii000.hilarios.demo.KEY">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+  <application android:label="LABEL" android:icon="@drawable/KEY" android:allowBackup="false" android:theme="@style/KEY">
+    <activity android:name="io.github.mehdii000.hilarios.demo.Page" android:exported="true" android:screenOrientation="portrait">
+      <meta-data android:name="top" android:value="TOP"/>
+      <meta-data android:name="low" android:value="LOW"/>
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

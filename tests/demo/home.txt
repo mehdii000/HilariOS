@@ -1,0 +1,23 @@
+own
+page
+clock 0 0
+date 2 0
+io.github.mehdii000.hilarios.demo.maps/io.github.mehdii000.hilarios.demo.Page=Maps 0 2
+io.github.mehdii000.hilarios.demo.photos/io.github.mehdii000.hilarios.demo.Page=Photos 1 2
+io.github.mehdii000.hilarios.demo.notes/io.github.mehdii000.hilarios.demo.Page=Notes 2 2
+io.github.mehdii000.hilarios.demo.compass/io.github.mehdii000.hilarios.demo.Page=Compass 3 2
+folder=Studio 0 3 io.github.mehdii000.hilarios.demo.music/io.github.mehdii000.hilarios.demo.Page=Music,io.github.mehdii000.hilarios.demo.recorder/io.github.mehdii000.hilarios.demo.Page=Recorder,io.github.mehdii000.hilarios.demo.radio/io.github.mehdii000.hilarios.demo.Page=Radio,io.github.mehdii000.hilarios.demo.puzzle/io.github.mehdii000.hilarios.demo.Page=Puzzle
+battery 2 3
+page
+month 0 0
+rings 0 2
+io.github.mehdii000.hilarios.demo.books/io.github.mehdii000.hilarios.demo.Page=Books 2 2
+io.github.mehdii000.hilarios.demo.talk/io.github.mehdii000.hilarios.demo.Page=Translate 3 2
+io.github.mehdii000.hilarios.demo.plants/io.github.mehdii000.hilarios.demo.Page=Plants 2 3
+io.github.mehdii000.hilarios.demo.wallet/io.github.mehdii000.hilarios.demo.Page=Wallet 3 3
+io.github.mehdii000.hilarios.demo.pulse/io.github.mehdii000.hilarios.demo.Page=Pulse 0 4
+io.github.mehdii000.hilarios.demo.tasks/io.github.mehdii000.hilarios.demo.Page=Tasks 1 4
+dock io.github.mehdii000.hilarios.demo.weather/io.github.mehdii000.hilarios.demo.Page=Weather
+dock io.github.mehdii000.hilarios.demo.mail/io.github.mehdii000.hilarios.demo.Page=Mail
+dock io.github.mehdii000.hilarios.demo.music/io.github.mehdii000.hilarios.demo.Page=Music
+dock io.github.mehdii000.hilarios.demo.tasks/io.github.mehdii000.hilarios.demo.Page=Tasks

@@ -1,0 +1,19 @@
+<resources>
+  <!-- while an app opens, its own colour instead of white -->
+  <style name="weather" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF4FB4FF</item><item name="android:windowBackground">@drawable/weather_bg</item></style>
+  <style name="notes" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFFF6DC</item><item name="android:windowBackground">@drawable/notes_bg</item></style>
+  <style name="music" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFB04CFF</item><item name="android:windowBackground">@drawable/music_bg</item></style>
+  <style name="maps" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF46D68A</item><item name="android:windowBackground">@drawable/maps_bg</item></style>
+  <style name="mail" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFFA24A</item><item name="android:windowBackground">@drawable/mail_bg</item></style>
+  <style name="photos" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF2C3E70</item><item name="android:windowBackground">@drawable/photos_bg</item></style>
+  <style name="radio" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFF6B7D</item><item name="android:windowBackground">@drawable/radio_bg</item></style>
+  <style name="books" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF24C7B6</item><item name="android:windowBackground">@drawable/books_bg</item></style>
+  <style name="pulse" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF2A2B31</item><item name="android:windowBackground">@drawable/pulse_bg</item></style>
+  <style name="wallet" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF3A3D5C</item><item name="android:windowBackground">@drawable/wallet_bg</item></style>
+  <style name="talk" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF6C7BFF</item><item name="android:windowBackground">@drawable/talk_bg</item></style>
+  <style name="compass" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FF343A44</item><item name="android:windowBackground">@drawable/compass_bg</item></style>
+  <style name="recorder" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFFFFFF</item><item name="android:windowBackground">@drawable/recorder_bg</item></style>
+  <style name="tasks" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFFFFFF</item><item name="android:windowBackground">@drawable/tasks_bg</item></style>
+  <style name="puzzle" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFFF7BC8</item><item name="android:windowBackground">@drawable/puzzle_bg</item></style>
+  <style name="plants" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowSplashScreenBackground">#FFB5EA62</item><item name="android:windowBackground">@drawable/plants_bg</item></style>
+</resources>
