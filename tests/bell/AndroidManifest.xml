@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HilariOS Bell: rings made-up notifications so the island and the badges can be tested. No internet permission, reads nothing. plays silence for the tests of the volume, and shows made-up pages. Remove it any time: tests/bell.sh remove -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.mehdii000.hilarios.bell">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <!-- For the made-up call and alarm: Android may open them on the whole screen, as with real ones. -->
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+  <!-- For the made-up running call. -->
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <application android:label="HilariOS Bell" android:icon="@drawable/bell" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.DayNight">
+    <activity android:name=".Bell" android:exported="true" android:launchMode="singleTask">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".Full" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""/>
+    <activity android:name=".InCall" android:exported="true" android:permission="android.permission.DUMP" android:launchMode="singleTask"/>
+    <activity android:name=".Write" android:exported="false"/>
+    <!-- Something to look through and to listen to, for the tests of the volume bar (../volume.sh). -->
+    <activity android:name=".Page" android:exported="true" android:permission="android.permission.DUMP" android:launchMode="singleTask" android:excludeFromRecents="true" android:taskAffinity="" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+    <!-- Shows only the wallpaper, for a picture of it. -->
+    <activity android:name=".Bare" android:exported="true" android:permission="android.permission.DUMP" android:excludeFromRecents="true" android:screenOrientation="portrait" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+    <!-- Only the PC over USB holds this permission, so no other app can ring the bell. -->
+    <receiver android:name=".Ring" android:exported="true" android:permission="android.permission.DUMP"/>
+  </application>
+</manifest>
