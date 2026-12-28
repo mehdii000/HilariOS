@@ -1,0 +1,41 @@
+# Call and alarm on Android 13: tests/play.sh tests/calls13.txt <folder>   (tests/calls.txt is for Android 14 and newer)
+# There a call opens its own page at once. The island stays away as long as that is in front, and comes when it is left.
+start -n io.github.mehdii000.hilarios.bell/.Bell
+wait 900
+ring clear
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+# 1 the call opens by itself; after leaving it the island shows it and the red button ends it
+mark
+ring call
+said call or alarm opened
+wait 1500
+need io.github.mehdii000.hilarios.bell
+unseen island shown
+key KEYCODE_HOME
+seen island shown
+wait 1200
+need io.github.mehdii000.hilarios
+shot call_1
+unseen island gone
+tap 802 119
+said ring clear
+seen island gone
+wait 1100
+need io.github.mehdii000.hilarios
+# 2 an alarm, the same way, with its own words on the buttons
+mark
+ring alarm
+said call or alarm opened
+wait 1500
+need io.github.mehdii000.hilarios.bell
+key KEYCODE_HOME
+seen island shown
+wait 1200
+need io.github.mehdii000.hilarios
+shot alarm_1
+unseen island gone
+tap 790 265
+said ring clear
+seen island gone
