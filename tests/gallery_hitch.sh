@@ -1,0 +1,8 @@
+# Runs on the phone. Android's own record of the last ~64 frames of the gallery of wallpapers: the home screen steps back, the cards move, one gets large, and back out. Nothing is taken. Feed it to: hitch.py <name> io.github.mehdii000.hilarios.Home
+# adb shell sh < tests/gallery_hitch.sh > out        (rounds: 3, about 40 seconds)
+F=/sdcard/Android/data/io.github.mehdii000.hilarios/files; f(){ echo "@@@$1"; dumpsys SurfaceFlinger --frametimeline -all; }
+h=$(awk '/^page/ { p++; next } p == 1 && !/^dock/ { for (i = 2; i < NF; i++) if ($i ~ /^[0-9]$/ && $(i + 1) ~ /^[0-9]$/) { w = $1 == "month" ? 4 : $1 ~ /^(clock|date|battery|rings|folder)/ ? 2 : 1; t = w > 1 ? 2 : 1; for (x = 0; x < w; x++) for (y = 0; y < t; y++) o[($i + x) " " ($(i + 1) + y)] = 1; break } } END { for (y = 6; y >= 0; y--) for (x = 0; x < 4; x++) if (!((x " " y) in o)) { print 159 + 254 * x, 272 + 254 * y; exit } }' $F/layout.txt)
+[ -n "$h" ] || { echo "STOPPED: no free place on the first page" >&2; exit 1; }
+input keyevent 3; sleep 1; input keyevent 3; sleep 1; n=0; while [ $n -lt ${1:-3} ]; do n=$((n+1)); logcat -c; input swipe $h $h 800; sleep 0.5; input tap 160 76; sleep 0.6; input tap 330 330 & sleep 0.85; f "stepping back"
+  sleep 2; [ "$(logcat -d -s HilariOS:I | grep -c 'gallery: ')" = 1 ] || { echo "@@@"; echo "STOPPED: the gallery did not open" >&2; exit 1; }
+  for i in 1 2 3; do input swipe 700 1000 420 1000 160 & sleep 0.75; f "next card"; sleep 0.5; done; input tap 540 900 & sleep 0.6; f "large"; sleep 0.4; input tap 540 900; sleep 0.8; input tap 125 80 & sleep 0.65; f "and out"; sleep 0.6; done; input keyevent 3
