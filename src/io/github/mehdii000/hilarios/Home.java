@@ -410,7 +410,9 @@ public final class Home extends Activity {
       public void afterTextChanged(Editable e) { typed.accept(e.toString()); }
     });
     field.setOnEditorActionListener((v, a, e) -> {
-      if (a == EditorInfo.IME_ACTION_GO && field.length() > 0) go.run();
+      // The button of a keyboard on the screen says GO. A real key only says that it was pressed, and let go again
+      boolean key = a == EditorInfo.IME_NULL && e != null && e.getAction() == KeyEvent.ACTION_UP;
+      if ((a == EditorInfo.IME_ACTION_GO || key) && field.length() > 0) go.run();
       return true;
     });
     return field;

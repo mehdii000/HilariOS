@@ -24,4 +24,4 @@ Pull a home page down (anywhere below y 250; the strip above it still belongs to
 - Behind it is `Soft.mist`, further out of focus than behind a folder. It fills the screen and does not shrink with the page, or its edge is a frame. If there is no picture yet, it is made then and fades in.
 - The field rides on the keyboard (`WindowInsetsAnimation`), and is never behind it. The text field is Android's own and lies exactly on our glass (`Pad.place`); its type is "filter", or Gboard corrects what is typed.
 - **A tap counts where a thing is seen, not where it is going to be** (`Find.aim` uses the gliding positions), and only once it can be seen. What a finger went down on has to be there when it comes up (`Find.same`). The switch has 30 pixels around it that still count, the rest of that corner does nothing. Browser, store and maps get the words from the moment of the tap.
-- In the search, the marked line is the one that Go on the keyboard opens.
+- In the search, the marked line is the one that Go on the keyboard opens. A real key says something else (`IME_NULL`, pressed and let go), and has to do the same.
