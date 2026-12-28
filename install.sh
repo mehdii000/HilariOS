@@ -32,7 +32,9 @@ home() { phone cmd role get-role-holders android.app.role.HOME | head -1; }
 strips() { [ "$(phone dumpsys input | sed '/last ANR/,$d' | grep -c 'name=.*GlassTouch')" -gt 0 ]; }
 locked() { phone dumpsys window | grep -qE 'mDreamingLockscreen=true|isKeyguardShowing=true|mShowingLockscreen=true' || [ "$(phone dumpsys power | grep -c 'mWakefulness=Awake')" = 0 ]; }
 front() { phone dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '[A-Za-z][A-Za-z0-9_.]+/[A-Za-z0-9_.$]+' | head -1; }
-granted() { [[ "$(phone appops get $APP "$1" | grep -v '^Uid' | head -1)" == *allow* ]]; }
+granted() {   # HyperOS 1 forgets its number for Autostart (10008) once it is switched on: "No operations". Switched off it says "ignore"
+  local a; a=$(phone appops get $APP "$1" | grep -v '^Uid' | head -1); [[ "$a" == *allow* || "$1 $a" == "10008 No operations"* ]]
+}
 
 look() {
   [ "$(timeout 5 adb get-state 2>/dev/null)" = device ] || stop "no phone over USB, or more than one. USB debugging has to be on."

@@ -17,3 +17,5 @@ Tried on a Redmi Note 12 Pro (`sweet`, HyperOS 1, API 33). What is different the
 - What a button in the island sends can wait up to ten seconds behind the background work of other apps. That queue is Android's, HyperOS's own buttons wait in it too.
 - The volume has 150 steps, and `cmd audio set-volume` does not exist: the tests also use `cmd media_session volume`.
 - Tests: `Play.java` touches through `InputManager`. `library.sh` counts the pages, and with another set of apps it needs to be told where Calculator lies. The others look up Settings, Clock and Calculator in the layout on the phone (`at`): on another home screen a fixed place is somebody's private app.
+- Once Autostart is switched on, `appops get <app> 10008` says "No operations" there, not "allow". Off is "ignore" (`granted` in `install.sh`).
+- `input tap` on the little switch of "Can modify system settings" does nothing there, a tap on its row does.

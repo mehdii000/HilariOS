@@ -3,7 +3,7 @@
 | Phone | System | State |
 |---|---|---|
 | Xiaomi Redmi Note 13 4G (`sapphire`) | HyperOS 2, Android 15 | built and measured here, in daily use; the suites of `on_phone.sh` and a restart |
-| Xiaomi Redmi Note 12 Pro (`sweet`) | HyperOS 1, Android 13 | an older build tested, `android13.md` says what is different |
+| Xiaomi Redmi Note 12 Pro (`sweet`) | HyperOS 1, Android 13 | 0.1.0 is the home screen there; eight suites of `on_phone.sh` pass, a restart is not tried yet. `android13.md` says what is different |
 | Android emulator, 1080 x 2400 | plain Android 15 | most suites run: Control Centre with its menus, island, volume bar, search, icon styles, touch feedback. No torch, no calculator and no HyperOS there, so some checks cannot pass |
 | The same with 720 x 1600, 1080 x 2340, 1080 x 2460, 1080 x 2520, 1220 x 2712, 1440 x 3088 | plain Android 15 | looked at in pictures, place by place (`docs/sizes.md`); at 720 x 1600 and 1440 x 3200 also seven suites of `on_phone.sh`. No real phone of these sizes yet |
 
