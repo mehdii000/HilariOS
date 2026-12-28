@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.mehdii000.hilarios">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+  <!-- No internet permission: nothing this app sees can leave the phone. -->
+  <!-- Draws the opening and closing motion below the status bar, so the clock and home bar stay put like on an iPhone. -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <!-- To ask Android to remove an app from the phone ("Delete App"). Android itself asks once more. -->
+  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+  <!-- HyperOS brings its three buttons back at every start of the phone when it is not using its own home screen. This lets Gestures.bar() hide them again. Gestures.popups() uses it too: the grey card of HyperOS is off while the island shows messages. And Ear uses it, only during a call and only for a phone with a broken ear sensor: a small second screen. And buttons of the control centre, only when they are pressed: battery saver, night light, location and NFC. These settings and no others. Only USB can give this permission (install.sh), "install.sh off" takes it away. -->
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+  <!-- For the control centre: brightness (also automatic), rotation lock, hotspot and the time until the screen goes off, nothing else; and Do Not Disturb. Only when somebody presses the button there or the same switch in the search. -->
+  <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+  <!-- "Start Timer" on the dial of the control centre hands the time to the Clock. Nothing else uses it. -->
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+  <!-- What the finger feels, on a phone whose motor does not know Android's own effects (Buzz). -->
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <!-- The list of Wi-Fi networks in the Control Centre. It comes from Android's own Settings app, which asks for exactly this one; no location, no internet access. -->
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+  <!-- Whether the hotspot is on: Android only tells that to apps that may see the state of the connections. It gives no access to the internet. -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <!-- The gallery hands the wallpaper to Android when somebody presses the tick. For a photo Android's own picker opens, and only the picture that is picked can be read, so nothing else is needed. -->
+  <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+  <!-- The search finds the contacts of the phone, only while somebody types in it. Names are never stored, logged or sent. -->
+  <uses-permission android:name="android.permission.READ_CONTACTS"/>
+  <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent><intent><action android:name="android.net.VpnService"/></intent><package android:name="io.github.mehdii000.hilarios.radio"/><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent><intent><action android:name="android.intent.action.DIAL"/></intent><intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="smsto"/></intent></queries>
+  <application android:name=".App" android:label="HilariOS" android:icon="@drawable/ic_app" android:allowBackup="false" android:theme="@style/Home" android:enableOnBackInvokedCallback="true">
+    <activity android:name=".Home" android:exported="true" android:launchMode="singleTask" android:stateNotNeeded="true" android:clearTaskOnLaunch="true" android:resumeWhilePausing="true"
+        android:windowSoftInputMode="adjustResize|stateHidden" android:taskAffinity="" android:excludeFromRecents="true" android:screenOrientation="portrait" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|navigation">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+    </activity>
+    <!-- A button in HyperOS's panel that leads to ours, and tells us that the panel has opened (Door.java). Only Android may talk to it. -->
+    <service android:name=".Door" android:exported="true" android:label="HilariOS" android:icon="@drawable/ic_door" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter></service>
+    <service android:name=".Gestures" android:exported="true" android:label="HilariOS gestures" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/gestures"/>
+    </service>
+    <!-- Red badges and the island. Reads which app, how many, when a timer ends, the song that plays, and what a new message says while the island shows it. Nothing is kept. -->
+    <service android:name=".Notices" android:exported="true" android:label="HilariOS badges and island" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+      <!-- "silent" only because clocks keep their running timers there. Nothing else silent is used (Notices.take, Notices.news). -->
+      <meta-data android:name="android.service.notification.default_filter_types" android:value="conversations|alerting|silent|ongoing"/>
+    </service>
+    <!-- For a broken ear sensor (Ear.java): an empty page on a simulated second screen during calls, and its button in the control centre. Embeddable, because Android only lets such pages onto a second screen. -->
+    <activity android:name=".Ear$Page" android:exported="false" android:allowEmbedded="true" android:launchMode="singleTask" android:taskAffinity="io.github.mehdii000.hilarios.ear" android:excludeFromRecents="true" android:showWhenLocked="true" android:enableOnBackInvokedCallback="false"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|density|uiMode|fontScale|layoutDirection|locale|navigation" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+    <activity android:name=".Unlock" android:exported="false" android:taskAffinity="io.github.mehdii000.hilarios.unlock" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+    <activity android:name=".Ear$Tick" android:exported="false" android:allowEmbedded="true" android:taskAffinity="io.github.mehdii000.hilarios.ear" android:excludeFromRecents="true" android:showWhenLocked="true" android:theme="@android:style/Theme.NoDisplay"/>
+    <!-- The end of a Do Not Disturb that was switched on for an hour or until the evening. -->
+    <receiver android:name=".Quiet" android:exported="false"/>
+    <service android:name=".Ear$Button" android:exported="true" android:label="Screen on in calls" android:icon="@drawable/ic_ear" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+      <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+    </service>
+  </application>
+</manifest>
