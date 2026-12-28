@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- canRetrieveWindowContent stays false: the gestures never read what is written on the screen.
+     canRequestFilterKeyEvents: for the two volume keys (Volume.java). Every other key goes on untouched, and nothing about any key is kept. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:description="@string/gestures" android:accessibilityEventTypes="typeWindowStateChanged"
+  android:accessibilityFeedbackType="feedbackHaptic" android:canTakeScreenshot="true" android:canRetrieveWindowContent="false" android:canRequestFilterKeyEvents="true" android:notificationTimeout="0"/>
