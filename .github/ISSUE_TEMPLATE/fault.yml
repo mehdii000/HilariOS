@@ -1,0 +1,36 @@
+name: Something does not work
+description: A fault, or something that feels wrong
+body:
+  - type: markdown
+    attributes:
+      value: "Please leave out messages, names, networks and lists of your apps. **Locked out?** `./install.sh off` brings your old home screen back."
+  - type: input
+    id: phone
+    attributes:
+      label: Phone, Android and HyperOS version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of HilariOS
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you see, what should have happened?
+      description: A short film says more than a page.
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options: [Every time, Sometimes, Once]
+  - type: textarea
+    id: crash
+    attributes:
+      label: Only after a crash
+      description: "`adb shell logcat -d -b crash`, only the part about HilariOS"
+      render: text

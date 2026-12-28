@@ -1,0 +1,25 @@
+name: A feature, or something that could be better
+description: Before you build it, so that we agree on it first
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should HilariOS do?
+      description: How does an iPhone do it? A link to a film or to Apple's own description helps.
+    validations:
+      required: true
+  - type: textarea
+    id: small
+    attributes:
+      label: The small things
+      description: "What happens at the ends, when the finger changes its mind, when two things happen at once? Not everything has to be known yet: DESIGN.md has the list we go through together."
+  - type: input
+    id: permission
+    attributes:
+      label: Does it need a new permission? Which one, and what for?
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Who builds it?
+      options:
+        - label: I would like to build it myself
