@@ -1,0 +1,15 @@
+scene Timer
+wait 400
+down 960 6
+to 945 900 420 s
+up
+wait 800
+tap 424 1380
+wait 800
+down 200 200
+to 800 200 1000 s
+hold 150
+up
+wait 500
+tap 288 370
+wait 2200

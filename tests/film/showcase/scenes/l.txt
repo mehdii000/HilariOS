@@ -1,0 +1,32 @@
+scene App Library
+wait 400
+down 930 1450
+to 180 1430 200 f
+up
+wait 550
+down 930 1450
+to 180 1430 200 f
+up
+wait 550
+down 930 1450
+to 180 1430 200 f
+up
+wait 900
+down 540 1900
+to 540 1300 260 f
+up
+wait 700
+down 540 900
+to 540 1500 200 f
+up
+wait 700
+tap 540 200
+wait 700
+text c
+wait 160
+text a
+wait 1500
+key 4
+wait 300
+key 4
+wait 300

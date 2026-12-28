@@ -1,0 +1,22 @@
+scene Wallpapers
+wait 350
+down 540 1800
+hold 620
+up
+wait 350
+tap 160 76
+wait 600
+tap 330 330
+wait 1300
+down 760 1000
+to 400 1000 220 f
+up
+wait 850
+down 760 1000
+to 400 1000 220 f
+up
+wait 800
+tap 432 2006
+wait 900
+tap 955 80
+wait 1500

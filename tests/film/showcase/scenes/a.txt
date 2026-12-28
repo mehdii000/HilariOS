@@ -1,0 +1,24 @@
+scene Home
+wait 600
+down 930 1450
+to 180 1430 230 f
+up
+wait 700
+down 930 1450
+to 180 1430 230 f
+up
+wait 900
+tap 159 526
+wait 1000
+down 540 2390
+to 540 1450 190 f
+up
+wait 950
+tap 921 526
+wait 950
+down 540 2390
+to 500 1750 420 s
+to 640 1560 420 s
+to 660 1200 150 f
+up
+wait 1300

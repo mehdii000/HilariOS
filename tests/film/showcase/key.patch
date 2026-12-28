@@ -1,0 +1,54 @@
+--- a/src/io/github/mehdii000/hilarios/Control.java
++++ b/src/io/github/mehdii000/hilarios/Control.java
+@@ -26,6 +26,7 @@
+ import android.text.*;
+ import android.text.format.DateFormat;
+ import android.util.Log;
++import java.io.*;
+ import android.view.*;
+ import java.time.Duration;
+ import java.util.*;
+@@ -2207,8 +2208,7 @@
+       + "half3 look(float2 p, float2 o) { return bg.eval((p - o) * at.x + at.yz).rgb * half(see); }"
+       + ("half4 plate(float2 p) { return half4(mix(fill, full, clamp(p.y - level + .5, 0, 1))); } half plain(float2 p) "
+           + "{ return plate(p).a; }")
+-      + ("half4 body(half3 v, float2 p) { half4 g = plate(p); return g + half4(toned(v), 1) * half(.3 + .7 * see) * (1 "
+-          + "- g.a); }")
++      + "uniform float4 keyed; half4 body(half3 v, float2 p) { half4 g = plate(p); return g + half4(keyed) * (1 - g.a); }"
+       + Glass.CORE;
+   private final Bitmap blank = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+   private final BitmapShader nothing = new BitmapShader(blank, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+@@ -2277,6 +2277,11 @@
+ 
+   void plate(Canvas c, RectF r, float rad, int col, float level, float a) {
+     Glass.shape(glass, r, rad, Glass.REGULAR, a, .10f, a);
++    glass.setFloatUniform("rim", 0, 0);
++    glass.setFloatUniform("sun", 0, 0, 0);
++    glass.setFloatUniform("hair", 0);
++    glass.setFloatUniform("shade", 0);
++    colour("keyed", KEY);
+     glass.setFloatUniform("level", level);
+     glass.setFloatUniform("see", see);
+     glass.setFloatUniform("at", zoom, dx, dy);
+@@ -2307,6 +2312,7 @@
+     c.drawRoundRect(r.left + 3, r.top + 3, r.right - 3, r.bottom - 3, rad, rad, lp);
+   }
+ 
++  static int KEY = 1;
+   private void draw(Canvas c) {
+     float v = Scene.cl(open.x), a = fade.x, seen = back == null ? 0 : pic.x, far = Soft.smooth((v - .22f) / .56f);
+     see = far * seen;
+@@ -2333,6 +2339,13 @@
+       }
+     }
+     c.restore();
++    if (KEY == 1)
++      try (BufferedReader k = new BufferedReader(new FileReader("/sdcard/Android/data/io.github.mehdii000.hilarios/files/key"))) {
++        KEY = Color.parseColor(k.readLine().trim());
++      } catch (IOException x) {
++        KEY = 0xFF000000;
++      }
++    c.drawColor(KEY);
+     aside = big.covers();
+     float e = Scene.cl(arr.on.x);
+     status(c, Scene.cl(v * 2 - 1) * a * (big.line() ? 1 : 1 - aside) * (1 - e));

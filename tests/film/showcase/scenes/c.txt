@@ -1,0 +1,37 @@
+scene Control Centre
+wait 500
+down 960 6
+to 950 420 700 s
+to 945 300 400 s
+to 945 900 420 s
+up
+wait 1000
+down 656 1090
+hold 120
+to 656 760 800 s
+hold 120
+to 656 1240 900 s
+hold 120
+to 656 1010 600 s
+up
+wait 700
+tap 192 915
+wait 700
+tap 192 915
+wait 700
+down 220 480
+hold 600
+up
+wait 1200
+tap 540 2150
+wait 750
+down 640 460
+hold 600
+up
+wait 1900
+tap 540 2250
+wait 700
+down 300 2280
+to 300 1450 220 f
+up
+wait 1000

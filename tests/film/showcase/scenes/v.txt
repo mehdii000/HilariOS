@@ -1,0 +1,24 @@
+# the keys of a keyboard that is really plugged in: "key 24" would bring Android's own white bar
+press 0
+wait 300
+scene Volume
+wait 600
+press 115
+wait 900
+press 115
+wait 190
+press 115
+wait 190
+press 115
+wait 900
+down 1038 700
+to 1000 700 200 s
+hold 160
+to 996 450 1000 s
+hold 160
+to 996 890 1000 s
+hold 160
+to 996 640 800 s
+hold 200
+up
+wait 2400

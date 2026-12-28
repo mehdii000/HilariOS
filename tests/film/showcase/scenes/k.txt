@@ -1,0 +1,21 @@
+scene App switcher
+wait 700
+down 540 2390
+to 540 1800 420 d
+hold 380
+up
+wait 900
+down 330 1300
+to 820 1300 150 f
+up
+wait 950
+down 330 1300
+to 700 1300 170 f
+up
+wait 850
+down 620 1400
+to 620 820 190 f
+up
+wait 1000
+tap 540 1300
+wait 950

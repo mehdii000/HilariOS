@@ -1,0 +1,12 @@
+scene Island
+wait 700
+down 440 50
+hold 480
+up
+wait 1300
+down 540 420
+to 540 200 140 f
+up
+wait 700
+ring evening
+wait 2600

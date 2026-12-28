@@ -1,0 +1,16 @@
+scene Live island
+wait 350
+ring evening
+wait 2300
+scene -
+wait 3400
+scene Live island
+wait 200
+down 440 50
+hold 480
+up
+wait 2100
+down 540 420
+to 540 200 140 f
+up
+wait 800

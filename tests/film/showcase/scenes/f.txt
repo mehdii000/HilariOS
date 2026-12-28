@@ -1,0 +1,12 @@
+scene Folder
+wait 600
+tap 285 1160
+wait 1100
+tap 540 2000
+wait 900
+tap 190 1070
+wait 900
+down 540 2390
+to 540 1450 190 f
+up
+wait 1000

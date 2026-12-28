@@ -1,0 +1,22 @@
+scene Icon styles
+wait 500
+down 420 1560
+hold 700
+up
+wait 500
+tap 160 76
+wait 700
+tap 330 230
+wait 950
+tap 413 2143
+wait 950
+tap 667 1989
+wait 950
+tap 921 1989
+wait 950
+down 300 1896
+to 860 1896 1300 s
+up
+wait 900
+tap 540 500
+wait 1500

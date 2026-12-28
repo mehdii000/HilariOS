@@ -1,0 +1,28 @@
+scene Menus
+wait 500
+down 960 6
+to 945 900 420 s
+up
+wait 900
+down 308 1148
+hold 600
+up
+wait 900
+tap 540 2150
+wait 700
+down 424 1380
+hold 600
+up
+wait 700
+tap 540 943
+wait 1500
+key 4
+wait 700
+down 540 1960
+hold 700
+up
+wait 1500
+key 4
+wait 500
+key 4
+wait 700

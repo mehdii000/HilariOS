@@ -1,0 +1,23 @@
+scene Search
+wait 500
+down 540 1000
+to 540 1560 330 s
+up
+wait 900
+text m
+wait 130
+text a
+wait 900
+key 67
+key 67
+wait 200
+text d
+wait 110
+text a
+wait 110
+text r
+wait 1300
+key 4
+wait 300
+key 4
+wait 900
