@@ -1,0 +1,20 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # the version of clang-format decides about line breaks, so it is fixed
+      - run: pip install clang-format==23.1.8
+      - run: tools/check.sh
+      # signed with a throwaway key that is made on the spot: good for looking, not for installing over your own build
+      - run: JAVA_HOME=$JAVA_HOME_17_X64 PATH=$JAVA_HOME_17_X64/bin:$PATH ./build.sh
