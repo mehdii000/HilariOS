@@ -1,6 +1,6 @@
 # HilariOS
 
-A home screen for Android that looks and moves like a current iPhone and costs next to nothing: home screen, gestures, app switcher, App Library, Control Centre, island, search, volume bar. Plain Java, no libraries, GPL-3.0. Built on a Redmi Note 13 4G (Android 15, HyperOS 2, 1080 x 2400, 120 Hz); all numbers mean that phone.
+A home screen for Android that looks and moves like a current iPhone and costs next to nothing: home screen, gestures, app switcher, App Library, Control Centre, island, search, volume bar. Plain Java, no libraries, GPL-3.0-or-later. Built on a Redmi Note 13 4G (Android 15, HyperOS 2, 1080 x 2400, 120 Hz); all numbers mean that phone.
 
 **This file is what always counts. Everything else is in `docs/`, one file per subject. Before you change or judge a file, read its subject in the table below.** `DESIGN.md` is the measure for everything that can be seen or felt.
 

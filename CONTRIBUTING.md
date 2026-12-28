@@ -43,4 +43,4 @@ One change per pull request. Small ones are looked at first.
 
 Welcome, most of this was. The same rules count, and one more: **you have run it on a phone yourself, and you can explain every line.** `AGENTS.md` is what your agent should read; say in the pull request that one helped.
 
-By sending a change you agree that it is published under the GPL, version 3.
+By sending a change you agree that it is published under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`).

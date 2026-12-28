@@ -113,4 +113,4 @@ HilariOS copies how iOS looks and feels. There is no Apple code and there are no
 - [ios27-duo-kit](https://github.com/renocrypt/ios27-duo-kit) for measuring what the glass of iOS 27 does
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson, under the [Open Font License](assets/Inter-LICENSE.txt)
 
-HilariOS is free software under the [GNU General Public License, version 3](LICENSE): use it, change it, pass it on, and pass on the source with it. It comes without any warranty.
+HilariOS is free software under the [GNU General Public License](LICENSE), version 3 or, if you prefer, any later version (`GPL-3.0-or-later`): use it, change it, pass it on, and pass on the source with it. It comes without any warranty.
