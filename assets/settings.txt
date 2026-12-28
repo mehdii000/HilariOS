@@ -1,0 +1,46 @@
+# What the search knows about Android's settings: name | other words for it | symbol | colour of its tile | page | button of the Control Centre that switches it (Module.key).
+# A page that this phone does not have is left out by itself. Something new: one line here, nothing else.
+Wi-Fi | wlan internet network router hotspots | WIFI | blue | android.settings.WIFI_SETTINGS | wifi
+Bluetooth | headphones headset earbuds pair devices speaker | BLUE | blue | android.settings.BLUETOOTH_SETTINGS | blue
+Cellular Data | mobile data internet 4g 5g lte | DATA | green | android.settings.DATA_ROAMING_SETTINGS | data
+Personal Hotspot | tethering share internet hotspot | HOT | green | android.settings.TETHER_SETTINGS | hot
+Airplane Mode | flight mode plane aeroplane | PLANE | orange | android.settings.AIRPLANE_MODE_SETTINGS |
+Flashlight | torch light lamp | TORCH | gray |  | torch
+Low Power Mode | battery saver saving energy | SAVER | yellow | android.settings.BATTERY_SAVER_SETTINGS | saver
+Do Not Disturb | focus quiet dnd silence notifications | MOON | indigo | android.settings.ZEN_MODE_SETTINGS | moon
+Silent Mode | mute ringer vibrate ring sound off | BELL | red | android.settings.SOUND_SETTINGS | bell
+Rotation Lock | auto rotate orientation portrait landscape turn | TURN | red | android.settings.AUTO_ROTATE_SETTINGS | turn
+Night Shift | night light blue light warm reading mode eye comfort | NIGHT | orange | android.settings.NIGHT_DISPLAY_SETTINGS | night
+Auto-Brightness | automatic adaptive brightness | AUTO | blue | android.settings.DISPLAY_SETTINGS | auto
+Location | gps position place maps | PLACE | blue | android.settings.LOCATION_SOURCE_SETTINGS | place
+NFC | contactless tap to pay | NFC | blue | android.settings.NFC_SETTINGS | nfc
+Stay Awake | keep screen on caffeine | AWAKE | orange |  | awake
+Screen On in Calls | ear sensor proximity | CALLS | green |  | calls
+Dark Mode | dark theme light appearance night | DARK | black | android.settings.DISPLAY_SETTINGS |
+Display & Brightness | screen brightness text size font refresh rate | SUN | blue | android.settings.DISPLAY_SETTINGS |
+Auto-Lock | screen timeout sleep turn off screen | SLEEP | indigo | android.settings.SCREEN_TIMEOUT_SETTINGS |
+Sounds & Haptics | volume ringtone vibration alarm sound | SOUND | pink | android.settings.SOUND_SETTINGS |
+Notifications | alerts badges banners | BELL | red | android.settings.NOTIFICATION_SETTINGS |
+Notification History | past old dismissed notifications | BELL | red | android.settings.NOTIFICATION_HISTORY |
+Battery | charge charging health usage power | SAVER | green | android.intent.action.POWER_USAGE_SUMMARY |
+Storage | space memory full clean files | GEAR | gray | android.settings.INTERNAL_STORAGE_SETTINGS |
+Apps | applications manage uninstall permissions | GEAR | indigo | android.settings.APPLICATION_SETTINGS |
+Default Apps | default browser phone messages home app | GEAR | indigo | android.settings.MANAGE_DEFAULT_APPS_SETTINGS |
+Privacy | permissions camera microphone access | LOCK | blue | android.settings.PRIVACY_SETTINGS |
+Security | lock screen pin password find device | LOCK | gray | android.settings.SECURITY_SETTINGS |
+Fingerprint & Face | touch id face id biometric unlock | LOCK | green | android.settings.BIOMETRIC_ENROLL |
+Accessibility | talkback magnification colour correction hearing | GEAR | blue | android.settings.ACCESSIBILITY_SETTINGS |
+Captions | subtitles | GEAR | blue | android.settings.CAPTIONING_SETTINGS |
+Text to Speech | tts voice spoken | SOUND | pink | com.android.settings.TTS_SETTINGS |
+Keyboard | input method gboard typing swipe | GEAR | gray | android.settings.INPUT_METHOD_SETTINGS |
+Personal Dictionary | user dictionary words | GEAR | gray | android.settings.USER_DICTIONARY_SETTINGS |
+Language & Region | locale translate | GEAR | blue | android.settings.LOCALE_SETTINGS |
+Date & Time | clock time zone 24 hour | TIMER | blue | android.settings.DATE_SETTINGS |
+SIM & Network | cellular mobile network carrier operator apn roaming sim card | CELL | green | android.settings.NETWORK_OPERATOR_SETTINGS |
+VPN | tunnel private network | VPN | blue | android.settings.VPN_SETTINGS |
+Cast | screen mirroring airplay wireless display tv | OUT | cyan | android.settings.CAST_SETTINGS |
+Accounts | google sync mail add account | GEAR | gray | android.settings.SYNC_SETTINGS |
+Digital Wellbeing & Usage | usage access screen time | SLEEP | indigo | android.settings.USAGE_ACCESS_SETTINGS |
+Software Update | system update android version upgrade | GEAR | gray | android.settings.SYSTEM_UPDATE_SETTINGS |
+About Phone | device info model name android version serial | GEAR | gray | android.settings.DEVICE_INFO_SETTINGS |
+Developer Options | usb debugging adb animation | GEAR | black | android.settings.APPLICATION_DEVELOPMENT_SETTINGS |
