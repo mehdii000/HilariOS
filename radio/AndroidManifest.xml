@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.mehdii000.hilarios.radio">
+  <!-- Android lets apps switch Wi-Fi only if they were made for Android 9 or older, and Bluetooth only up to 12. HilariOS is newer, so this tiny one does it for its Control Centre, and tells it which Bluetooth devices are paired. No internet permission, no screen of its own, nothing runs until a button is pressed. -->
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="28"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.BLUETOOTH"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+  <!-- For one thing only, Gone.java: while the island shows messages, HyperOS's own pop-ups are off. An app cannot tidy up after its own removal, so this one switches them on again. Only USB can give this permission. -->
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+  <application android:label="HilariOS Radio" android:allowBackup="false" android:hasCode="true">
+    <!-- Answers only apps signed with the same key, see Radio.java. -->
+    <provider android:name=".Radio" android:authorities="io.github.mehdii000.hilarios.radio" android:exported="true"/>
+    <receiver android:name=".Gone" android:exported="false">
+      <intent-filter><action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/><data android:scheme="package"/></intent-filter>
+    </receiver>
+  </application>
+</manifest>
