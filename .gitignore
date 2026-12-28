@@ -1,0 +1,11 @@
+# built
+build/
+*.apk
+*.idsig
+__pycache__/
+# signing keys: never publish them, and keep a copy (updates need the same key)
+*.keystore
+*.jks
+# only about your own phone
+layout*.txt
+layout*.txt.before
