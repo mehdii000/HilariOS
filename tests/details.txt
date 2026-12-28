@@ -1,0 +1,81 @@
+# The whole message in the island: tests/play.sh tests/details.txt <folder>   (needs tests/bell.sh install once)
+start -n io.github.mehdii000.hilarios.bell/.Bell
+wait 900
+ring clear
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+# 1 a chat, pulled open; it stays while someone reads, a new message waits; a tap next to it lets that one through
+mark
+ring thread
+seen island shown
+wait 700
+down 540 150
+to 540 260 160 l
+up
+wait 700
+shot chat_open
+ring message
+wait 5200
+unseen island gone
+tap 540 1800
+wait 800
+shot chat_next
+down 540 180
+to 540 60 120 l
+up
+seen island gone
+wait 900
+# 2 the button (measured for this made-up chat)
+ring clear
+mark
+ring thread
+seen island shown
+wait 700
+down 540 150
+to 540 260 160 l
+up
+wait 700
+mark
+tap 540 650
+said ring clear
+seen island gone
+wait 900
+# 3 long news, held instead of pulled, and a tap opens the app
+mark
+ring news
+seen island shown
+wait 700
+down 540 150
+hold 450
+up
+wait 700
+shot news_open
+free
+tap 600 250
+said opened from notification
+wait 900
+need io.github.mehdii000.hilarios.bell
+# 4 over an app, swiping home with the message open: it must not be in the app's picture
+start -a android.settings.SETTINGS
+wait 1500
+need com.android.settings
+mark
+ring thread
+seen island shown
+wait 700
+down 540 150
+to 540 260 160 l
+up
+wait 700
+free
+down 540 2385
+to 540 1500 180 d
+hold 450
+shot cards
+up
+wait 900
+shot cards_after
+key KEYCODE_HOME
+wait 900
+ring clear

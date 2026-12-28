@@ -1,0 +1,18 @@
+# HyperOS's own Clock: a 5 second timer runs in the pill, then rings for about two seconds until "Silence" is tapped. Turn the alarm volume down before.
+key KEYCODE_HOME
+wait 900
+need io.github.mehdii000.hilarios
+free
+start -a android.intent.action.SET_TIMER --ei android.intent.extra.alarm.LENGTH 5 --ez android.intent.extra.alarm.SKIP_UI true
+wait 1500
+key KEYCODE_HOME
+wait 1000
+need io.github.mehdii000.hilarios
+shot clock_1
+wait 2300
+mark
+wait 300
+shot clock_2
+unseen island gone
+tap 540 265
+seen island gone

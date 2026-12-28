@@ -1,0 +1,52 @@
+# The player of the control centre with a made-up song, and pulls next to and on the opened island: SONG=40 tests/play.sh tests/player.txt <folder>
+key KEYCODE_HOME
+wait 900
+need io.github.mehdii000.hilarios
+seen island shown
+down 960 6
+to 960 900 160
+up
+wait 700
+shot 1_tile
+down 640 460
+hold 520
+up
+wait 700
+shot 2_player
+down 400 1470
+to 700 1470 300
+shot 3_seeking
+up
+wait 250
+shot 4_sought
+tap 540 1632
+wait 350
+shot 5_paused
+tap 540 1632
+wait 700
+shot 6_plays
+down 300 1762
+to 500 1762 250
+up
+wait 200
+to 500 1762 10
+down 40 2300
+to 40 1500 90
+up
+wait 600
+down 440 50
+hold 450
+up
+wait 600
+shot 7_island
+mark
+down 960 20
+to 960 900 200
+up
+seen control centre pulled
+wait 700
+shot 8_pulled_on_island
+down 40 2300
+to 40 1500 90
+up
+wait 600

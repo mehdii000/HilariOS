@@ -1,0 +1,30 @@
+# The island with a made-up song: SONG=25 tests/play.sh tests/island.txt <folder>
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+seen island shown
+page 1
+wait 300
+shot 1_small
+down 440 50
+hold 450
+up
+wait 600
+shot 2_open
+tap 540 367
+wait 500
+shot 3_paused
+tap 540 367
+wait 300
+tap 750 367
+wait 500
+mark
+down 540 400
+to 540 200 120 l
+up
+wait 700
+shot 4_closed
+down 380 50
+to 560 52 120 l
+up
+seen island gone

@@ -1,0 +1,44 @@
+# The made-up call and alarm: tests/play.sh tests/calls.txt <folder>
+# "unseen island gone" stands before every tap on the pill: once a tap came too late and opened the calendar behind it.
+# opened once: HyperOS does not start an app for a ring when it was installed or closed several times shortly before
+start -n io.github.mehdii000.hilarios.bell/.Bell
+wait 900
+ring clear
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+# 1 it stays longer than a message, and the red button ends it
+mark
+ring call
+seen island shown
+wait 6000
+unseen island gone
+tap 802 119
+said ring clear
+seen island gone
+# 2 the green button opens it
+wait 1100
+mark
+ring call
+seen island shown
+wait 700
+unseen island gone
+free
+tap 948 119
+said call or alarm opened
+wait 1200
+shot call_2
+key KEYCODE_HOME
+ring clear
+wait 1500
+need io.github.mehdii000.hilarios
+# 3 an alarm with its own words on the buttons
+mark
+ring alarm
+seen island shown
+wait 800
+shot alarm_1
+unseen island gone
+tap 790 265
+said ring clear
+seen island gone

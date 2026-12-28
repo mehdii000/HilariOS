@@ -1,0 +1,60 @@
+# Messages, calls and alarms in the island: tests/play.sh tests/notes.txt <folder>   (needs tests/bell.sh install once)
+# opened once: HyperOS does not start an app for a ring when it was installed or closed several times shortly before
+start -n io.github.mehdii000.hilarios.bell/.Bell
+wait 900
+ring clear
+key KEYCODE_HOME
+wait 1200
+need io.github.mehdii000.hilarios
+# 1 swipe up puts it away
+mark
+ring message
+seen island shown
+wait 700
+down 540 180
+to 540 60 120 l
+up
+seen island gone
+# 2 the quiet kinds do not show
+wait 1100
+mark
+ring mail
+ring silent
+ring progress
+wait 900
+unseen island shown
+ring clear
+# 3 tap: the app grows out of the message
+wait 1100
+mark
+ring message
+seen island shown
+wait 700
+unseen island gone
+free
+tap 600 150
+wait 130
+shot tap_1
+said opened from notification
+wait 900
+need io.github.mehdii000.hilarios.bell
+shot tap_2
+# 4 over an app, and swiping home with the message on screen: it must not be in the app's picture
+start -a android.settings.SETTINGS
+wait 1500
+need com.android.settings
+mark
+ring message
+seen island shown
+wait 800
+shot app_1
+free
+down 540 2385
+to 540 1500 180 d
+hold 350
+shot app_2
+up
+wait 900
+shot app_3
+key KEYCODE_HOME
+wait 6000
